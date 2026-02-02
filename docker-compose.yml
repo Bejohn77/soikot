@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  tuition-app:
+    build: .
+    container_name: tuition-website
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+    restart: unless-stopped
+    volumes:
+      - ./public:/app/public
+    networks:
+      - tuition-network
+
+networks:
+  tuition-network:
+    driver: bridge
